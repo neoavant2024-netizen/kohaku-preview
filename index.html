@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>封竜忍伝リク 第1話 確認用</title>
+<style>
+  body { margin: 0; background: #141418; color: #eee; font-family: -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 20px; margin: 8px 0 4px; }
+  .sub { color: #aaa; font-size: 14px; margin: 0 0 12px; }
+  video { width: 100%; background: #000; border-radius: 6px; display: block; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+  .parts button { background: #26262c; color: #eee; border: 1px solid #3a3a44; border-radius: 6px; padding: 10px 8px; font-size: 15px; text-align: left; }
+  .parts button span { display: block; color: #aaa; font-size: 13px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>封竜忍伝リク 第1話</h1>
+  <p class="sub">制作中の確認用（シーンA〜C 通し 3分36秒）　12月10日版</p>
+  <video id="v" src="ep1_v2.mp4" poster="poster.jpg" controls playsinline preload="metadata"></video>
+  <h2>パートへ飛ぶ</h2>
+  <div class="parts" id="parts"></div>
+</main>
+<script>
+  const parts = [
+    ["パート1", "シーンA", 0],
+    ["パート2", "シーンA", 31.1],
+    ["パート3", "シーンB", 63.7],
+    ["パート4", "シーンB〜C", 90.2],
+    ["パート5", "シーンC", 116.2],
+    ["パート6", "シーンC", 146.1],
+    ["パート7", "シーンC", 174.0],
+    ["パート8", "シーンC", 200.1],
+  ];
+  const v = document.getElementById("v");
+  const box = document.getElementById("parts");
+  const mm = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  for (const [name, what, t] of parts) {
+    const b = document.createElement("button");
+    b.innerHTML = `${name} ${mm(t)}<span>${what}</span>`;
+    b.onclick = () => { v.currentTime = t; v.play(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    box.appendChild(b);
+  }
+</script>
+</body>
+</html>
