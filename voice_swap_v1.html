@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ja"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><title>アニメの人物にほかの声を当てる検証</title><style>body{font-family:"Yu Gothic UI","Meiryo",sans-serif;background:#16181d;color:#e8e8e8;max-width:980px;margin:24px auto;padding:0 16px;line-height:1.7}
+h1{font-size:22px}h2{font-size:19px;border-left:5px solid #6a9;padding-left:10px;margin-top:38px}h3{font-size:16px;margin:26px 0 6px;color:#cde}
+.sub{color:#aab;font-size:14px}video{width:100%;background:#000}table{border-collapse:collapse;width:100%;font-size:15px}
+td{border-bottom:1px solid #333;padding:6px 8px;vertical-align:top}td:first-child{white-space:nowrap;color:#9cb}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair div{font-size:14px;color:#aab}
+.line{background:#22262e;border-radius:6px;padding:8px 12px;font-size:15px}
+ul li{margin:4px 0}.good{color:#8d8}.bad{color:#e99}
+@media (max-width:640px){.pair{grid-template-columns:1fr}}
+</style><style>
+video{width:100%;max-width:100%;background:#000;display:block}
+audio{width:100%;max-width:100%}
+img{max-width:100%;height:auto}
+.pv-back{display:inline-block;margin:4px 0 10px;color:#d9a441;font-size:15px}
+.pv-seek{color:#d9a441;text-decoration:underline;cursor:pointer}
+.pv-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+ body{margin:10px auto !important;padding:0 10px !important;font-size:15px}
+ h1{font-size:19px !important} h2{font-size:16px !important}
+ table{font-size:14px !important}
+ td,th{padding:6px 4px !important}
+ td:first-child,td:nth-child(2){white-space:normal}
+}
+</style></head><body><a class="pv-back" href="./">← 最新版の通しへ戻る</a>
+<h1>アニメの人物にほかの声を当てる検証</h1>
+<p class="sub">12月23日　幽霊の作品 02-07（Kling が作った4秒の動画）で試しました</p>
+<h2>見比べ</h2>
+<p class="sub">①〜⑥を順に流します（約29秒）　音を出して聞いてください</p>
+<video playsinline controls preload="metadata" src="voice_swap_v1/compare_voice_v1.mp4"></video>
+<h2>分かったこと</h2>
+<table><tr><td>② ③ 声だけ差し替え</td><td>Higgsfield の声の差し替え（1本1クレジット・数十秒）。言葉と長さはそのままで声だけが替わるので、口とずれない。男性の声にも替えられた（声の高さ 281Hz → 170Hz）</td></tr><tr><td>④ 口を動かし直す</td><td>Higgsfield の Intone。今ある動画に別の録音を渡すと、口の動きをその録音に合わせて作り直す（28クレジット）。Kling の声だったカットを、本番の声に替えて口まで合わせられた</td></tr><tr><td>⑤ 声を登録して新しいセリフ</td><td>fal の Kling 4.0。本番の声13秒から声を登録し、人物にひも付けて元にないセリフをしゃべらせた。日本語のセリフは文字起こしで一字もまちがいなし。声の似かたは本番の声に対して 0.93（同じ人の目安 0.9 以上）</td></tr><tr><td>⑥ 動画から人物を登録</td><td>4秒の動画だけを渡して人物を登録し、新しいセリフをしゃべらせた。似かたは 0.92。分析した動画と同じ作り方で、見た目と声が数秒の動画から取れることを確かめた</td></tr><tr><td>検査</td><td>新しく作った3本とも、にじみと崩れの検査は合格。3コマごとの絵の変わりは Kling の3コマ打ちで、元の動画と同じ</td></tr></table>
+<h2>分析した動画の作り方</h2>
+<table><tr><td>絵</td><td>Kling が元のアニメを学んでいるので、人物名か公式の絵を渡すとその絵柄で動く。117秒に48カット（平均2.4秒）と短く切ってつなぎ、全カットの色調を最後にそろえている</td></tr><tr><td>声（いちばん有力）</td><td>Kling の本家には「人物の登録」がある。3〜8秒の動画を渡すと見た目と声を取り出し、新しい場面でもその声でしゃべる。元のアニメの数秒の場面から登録すれば、声優そっくりの声で新しいセリフをしゃべらせられる</td></tr><tr><td>声（ほかの道）</td><td>5〜30秒の声の録音を登録して人物にひも付ける。または、できた動画の声だけを別の声に差し替える</td></tr><tr><td>音楽・字幕</td><td>編集ソフトで1本の音にまとめ直し、字幕は後から焼き込み（カットの切れ目で音量が飛ばない）</td></tr></table>
+<h2>費用</h2>
+<p>Higgsfield のクレジットで 30 クレジット（声の差し替え 1×2、Intone 28）。fal で約 1.6 ドル（声の登録 0.007 ドル、Kling 4.0 の5秒を2本）。</p>
+<p class="sub">次はあなたの声と、あなたが動く動画で同じことを試します</p>
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  if(!vids.length) return;
+  function before(el){ var v=null; vids.forEach(function(x){ if(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING) v=x; }); return v||vids[0]; }
+  [].slice.call(document.querySelectorAll('td')).forEach(function(td){
+    var m=td.textContent.trim().match(/^(\d+(?:\.\d+)?)(?:秒|〜)/);
+    if(!m) return;
+    var v=before(td), t=parseFloat(m[1]);
+    td.classList.add('pv-seek');
+    td.title='押すとこの時刻から再生';
+    td.addEventListener('click',function(){ v.currentTime=t; v.play(); v.scrollIntoView({behavior:'smooth',block:'start'}); });
+  });
+  [].slice.call(document.querySelectorAll('td,th')).forEach(function(c){
+    var n=c.textContent.trim().length;
+    if(n<=6){ c.style.whiteSpace='nowrap'; return; }
+    var t=c.textContent.trim(), k=t.indexOf('（');
+    if(n<=14 && k>0 && !c.children.length){
+      var e=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+      c.innerHTML='<span style="white-space:nowrap">'+e(t.slice(0,k))+'</span><wbr><span style="white-space:nowrap">'+e(t.slice(k))+'</span>';
+    }
+  });
+  [].slice.call(document.querySelectorAll('table')).forEach(function(t){
+    if(t.parentNode.classList.contains('pv-wrap')) return;
+    var w=document.createElement('div'); w.className='pv-wrap'; t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+})();
+</script></body></html>
