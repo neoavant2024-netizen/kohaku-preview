@@ -1,0 +1,58 @@
+<!doctype html><html lang="ja"><head><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><title>風と岩 オリジナルの2人の格闘 第1版</title>
+<style>body{background:#14141a;color:#eee;font-family:"Yu Gothic UI",sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;line-height:1.7}h1{font-size:24px}h2{font-size:18px;color:#d9a441}video{width:100%}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #333;padding:6px;text-align:left;vertical-align:top}</style><style>
+video{width:100%;max-width:100%;background:#000;display:block}
+audio{width:100%;max-width:100%}
+img{max-width:100%;height:auto}
+.pv-back{display:inline-block;margin:4px 0 10px;color:#d9a441;font-size:15px}
+.pv-seek{color:#d9a441;text-decoration:underline;cursor:pointer}
+.pv-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:640px){
+ body{margin:10px auto !important;padding:0 10px !important;font-size:15px}
+ h1{font-size:19px !important} h2{font-size:16px !important}
+ table{font-size:14px !important}
+ td,th{padding:6px 4px !important}
+ td:first-child,td:nth-child(2){white-space:normal}
+}
+</style></head><body><a class="pv-back" href="./">← 最新版の通しへ戻る</a>
+<h1>風と岩 オリジナルの2人の格闘 第1版</h1>
+<p>Kling 4.5 だけで作った30秒の格闘です。セリフはなし、BGM と効果音つきです。12カットを1回の生成で作っています。</p>
+<video src="orig_fight_v1/orig_fight_v1.mp4" controls playsinline preload="metadata"></video>
+<h2>見てほしい所</h2>
+<p>絵の質、動きの迫力、2人の見た目が最後まで変わらないか、の3点です。</p>
+<h2>カット表</h2>
+<table><tr><th>時刻</th><th>内容</th></tr>
+<tr><td>0〜3秒</td><td>夕方の岩の谷でにらみ合う</td></tr>
+<tr><td>3〜7秒</td><td>籠手を打ち合わせて笑う岩の使い手 構える風の使い手</td></tr>
+<tr><td>7〜11.5秒</td><td>走り出し、掌と籠手がぶつかる</td></tr>
+<tr><td>11.5〜17秒</td><td>近い間合いの打ち合い 鎖つきの籠手を飛ばす</td></tr>
+<tr><td>17〜21秒</td><td>空中で風の玉を集める 籠手が巨大な岩の拳になる</td></tr>
+<tr><td>21〜25秒</td><td>風の玉と岩の拳がぶつかる</td></tr>
+<tr><td>25〜30秒</td><td>着地して向き合い、笑う</td></tr></table>
+<script>
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  if(!vids.length) return;
+  function before(el){ var v=null; vids.forEach(function(x){ if(x.compareDocumentPosition(el)&Node.DOCUMENT_POSITION_FOLLOWING) v=x; }); return v||vids[0]; }
+  [].slice.call(document.querySelectorAll('td')).forEach(function(td){
+    var m=td.textContent.trim().match(/^(\d+(?:\.\d+)?)(?:秒|〜)/);
+    if(!m) return;
+    var v=before(td), t=parseFloat(m[1]);
+    td.classList.add('pv-seek');
+    td.title='押すとこの時刻から再生';
+    td.addEventListener('click',function(){ v.currentTime=t; v.play(); v.scrollIntoView({behavior:'smooth',block:'start'}); });
+  });
+  [].slice.call(document.querySelectorAll('td,th')).forEach(function(c){
+    var n=c.textContent.trim().length;
+    if(n<=6){ c.style.whiteSpace='nowrap'; return; }
+    var t=c.textContent.trim(), k=t.indexOf('（');
+    if(n<=14 && k>0 && !c.children.length){
+      var e=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;');};
+      c.innerHTML='<span style="white-space:nowrap">'+e(t.slice(0,k))+'</span><wbr><span style="white-space:nowrap">'+e(t.slice(k))+'</span>';
+    }
+  });
+  [].slice.call(document.querySelectorAll('table')).forEach(function(t){
+    if(t.parentNode.classList.contains('pv-wrap')) return;
+    var w=document.createElement('div'); w.className='pv-wrap'; t.parentNode.insertBefore(w,t); w.appendChild(t);
+  });
+})();
+</script></body></html>
